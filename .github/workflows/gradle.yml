@@ -18,7 +18,7 @@ jobs:
           distribution: 'temurin'
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-      - name: Start SUT
+      - name: Start SUT and run tests
         run: |
           nohup java -jar artifacts/app-replan-delivery.jar > app.log 2>&1 &
           for i in {1..15}; do
@@ -28,5 +28,4 @@ jobs:
             fi
             sleep 1
           done
-      - name: Build with Gradle
-        run: ./gradlew test --info
+          ./gradlew test --info
