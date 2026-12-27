@@ -20,7 +20,7 @@ public class OrderTest {
     @BeforeEach
     void setUp() {
         Configuration.browser = "chrome";
-        Configuration.headless = false;
+        Configuration.headless = true;
     }
 
     @AfterEach
@@ -54,7 +54,7 @@ public class OrderTest {
                 .shouldBe(visible, Duration.ofSeconds(15))
                 .shouldHave(text("Встреча успешно запланирована на " + firstDate));
 
-        // Второе заполнение с другой датой (те же city, name, phone)
+        // Второе заполнение с другой датой
         $("[data-test-id='date'] input").doubleClick().press(Keys.BACK_SPACE);
         $("[data-test-id='date'] input").setValue(secondDate);
         $("button.button_view_extra").click();
