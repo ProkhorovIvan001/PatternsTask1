@@ -1,9 +1,6 @@
 package ru.netology.test;
 
-import com.codeborne.selenide.Configuration;
 import com.github.javafaker.Faker;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Keys;
 import ru.netology.data.DataGenerator;
@@ -16,17 +13,6 @@ import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class OrderTest {
-
-    @BeforeEach
-    void setUp() {
-        Configuration.browser = "chrome";
-        Configuration.headless = true;
-    }
-
-    @AfterEach
-    void tearDown() {
-        closeWebDriver();
-    }
 
     @Test
     void shouldReplanMeeting() {
@@ -42,7 +28,7 @@ public class OrderTest {
 
         // Первое заполнение
         $("[data-test-id='city'] input").setValue(city);
-        $(".menu-item").shouldBe(visible).click();
+        $(".menu-item").click();
         $("[data-test-id='date'] input").doubleClick().press(Keys.BACK_SPACE);
         $("[data-test-id='date'] input").setValue(firstDate);
         $("[data-test-id='name'] input").setValue(name);
